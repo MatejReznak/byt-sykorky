@@ -1094,6 +1094,7 @@ function parts3(it){
     const nh=Math.max(4,Math.round(Lb/300)),wh=Lb/nh;for(let i=0;i<nh;i++)rb(0,th,i*wh+2,(i+1)*wh-2,rz-ft+2,hbH,bc,0.32,"boucle"); // čelo: zvislé kanáliky
     const nf=nh,wf=Lb/nf;for(let i=0;i<nf;i++)rb(Db-th*1.15,Db,i*wf+2,(i+1)*wf-2,rz,rh,bc,0.34,"boucle"); // pás v nohách
     const sl=Db-th-th*1.15,ns=Math.max(4,Math.round(sl/320)),ws=sl/ns;for(let i=0;i<ns;i++)for(const[a0,a1]of[[0,st],[Lb-st,Lb]])rb(th+i*ws+2,th+(i+1)*ws-2,a0,a1,rz,rh,bc,0.34,"boucle"); // bočné pásy
+    {const F=hx3((((bc>>16&255)*0.8)<<16)|(((bc>>8&255)*0.8)<<8)|((bc&255)*0.8|0),0);poly(sideR(it,hs,th*0.5,Db-45,45,Lb-45),rz,rh-50,F,10);poly(sideR(it,hs,30,th-30,40,Lb-40),z+2,hbH-300,F,10);} // výplň za pásmi: cez škáry nevidno podlahu
     const mz=rz+rh-120,mh=200;rb(th,Db-th*1.15,st-10,Lb-st+10,mz,mh,dv,0.3,"cord"); // matrac (zakrytý prikrývkou)
     const zt=mz+mh;if(it.deco!==false){
       rb(th+20,th+190,Lb*0.1,Lb*0.47,zt-20,400,0xaeaba6,0.45);rb(th+20,th+190,Lb*0.53,Lb*0.9,zt-20,400,0xaeaba6,0.45); // vankúše opreté o čelo
@@ -1977,10 +1978,12 @@ function build3d(){
       if(p.spa){spaMeshes(g,it.id,...p.spa);continue;}
       if(p.eggchair){eggChair(g,it.id,...p.eggchair);continue;}
       if(p.rbox){const P=p.rbox,ux=P[1][0]-P[0][0],uy=P[1][1]-P[0][1],lx=Math.hypot(ux,uy),lz=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),c=mid(P),E=p.e||0.35;
-        const gg=new T.SphereGeometry(1,40,24),pa=gg.attributes.position,hx=lx/2,hy=p.h/2,hz=lz/2,pw=(v,a)=>Math.sign(v)*Math.pow(Math.abs(v),E)*a;
+        let gg=new T.SphereGeometry(1,40,24);const pa=gg.attributes.position,hx=lx/2,hy=p.h/2,hz=lz/2,pw=(v,a)=>Math.sign(v)*Math.pow(Math.abs(v),E)*a;
         for(let i=0;i<pa.count;i++)pa.setXYZ(i,pw(pa.getX(i),hx),pw(pa.getY(i),hy),pw(pa.getZ(i),hz));gg.computeVertexNormals();
-        {const nn=gg.attributes.normal,uv=gg.attributes.uv;for(let i=0;i<pa.count;i++){const ax=Math.abs(nn.getX(i)),ay=Math.abs(nn.getY(i)),az=Math.abs(nn.getZ(i)),x=pa.getX(i),y=pa.getY(i),zz=pa.getZ(i);
-          if(ay>=ax&&ay>=az)uv.setXY(i,x,zz);else if(ax>=az)uv.setXY(i,zz,y);else uv.setXY(i,x,y);}}
+        gg=gg.toNonIndexed(); // UV po trojuholníkoch (celý trojuholník z jednej roviny) → bez stlačených pásov textúry na hranách
+        {const P2=gg.attributes.position,nn=gg.attributes.normal,uv=gg.attributes.uv;for(let t=0;t<P2.count;t+=3){let sx=0,sy=0,sz=0;for(let k=0;k<3;k++){sx+=nn.getX(t+k);sy+=nn.getY(t+k);sz+=nn.getZ(t+k);}
+          const ax=Math.abs(sx),ay=Math.abs(sy),az=Math.abs(sz);for(let k=0;k<3;k++){const i=t+k,x=P2.getX(i),y=P2.getY(i),zz=P2.getZ(i);
+          if(ay>=ax&&ay>=az)uv.setXY(i,x,zz);else if(ax>=az)uv.setXY(i,zz,y);else uv.setXY(i,x,y);}}}
         gg.rotateY(Math.atan2(-uy,ux));gg.translate(c[0],p.z+hy,c[1]);
         let mm=new T.Mesh(gg,p.tex?softMat(p.col,p.tex):mat(p.col));if(it.id===sel){mm.material=mm.material.clone();mm.material.emissive=new T.Color(0x1d5fd6);mm.material.emissiveIntensity=0.35;}
         mm.castShadow=mm.receiveShadow=true;mm.userData.id=it.id;g.add(mm);continue;}
