@@ -173,7 +173,7 @@ const svg=document.getElementById('plan');
 const PRESETS=[
  ["Obývačka",[["L-sedačka",2700,1700,900],["Gauč",2200,950],["Kreslo",800,800],["Konferenčný stolík",1100,600],["TV stolík",1800,400],["Televízor 70″",1570,80,0,"tv"],["Televízor 75″",1680,80,0,"tv"],["Televízor 80″",1790,80,0,"tv"],["Knižnica",1000,350]]],
  ["Kuchyňa",[["Kuchynská linka",2400,600],["Rohová linka L",2400,1800,600],["Rohová špajza",1000,1000,700,"pantry"],["Trojuholníková skrinka",600,600,0,"tri"],["Sporák / varná doska",600,600],["Rúra (vstavaná)",600,600],["Drez",800,600],["Chladnička",600,650],["Americká chladnička (dvojdverová)",910,720,0,"fridge2"],["Umývačka",600,600],["Ostrovček",1200,900],["Jedálenský stôl",1400,800],["Stolička",450,450],["Stolička čalúnená",500,550],["Barová stolička",400,400,0,"stool"]]],
- ["Spálňa a izby",[["Posteľ 160",1600,2000],["Posteľ 180",1800,2000],["Posteľ 90",900,2000],["Nočný stolík",450,400],["Trojuholníková skrinka",600,600,0,"tri"],["Skriňa",2000,600],["Komoda",1200,450],["Pracovný stôl",1200,600],["Kancelárska stolička",600,600]]],
+ ["Spálňa a izby",[["Posteľ 160",1600,2000],["Posteľ 180",1800,2000],["Posteľ 160 buklé (z fotky)",1800,2200],["Posteľ 90",900,2000],["Nočný stolík",450,400],["Trojuholníková skrinka",600,600,0,"tri"],["Skriňa",2000,600],["Komoda",1200,450],["Pracovný stôl",1200,600],["Kancelárska stolička",600,600]]],
  ["Záhrada a terasa",[["Vírivka štvorcová",2000,2000,0,"spa"],["Vírivka okrúhla",2000,2000,0,"circle"],["Záhradná sedačka",1800,800],["Lehátko",700,1900],["Závesné kreslo vajíčko",1040,1040,0,"stool"],["Vyvýšený záhon 120×80",1200,800,0,"bed"],["Vyvýšený záhon 200×100",2000,1000,0,"bed"],["Vyvýšený záhon 300×120",3000,1200,0,"bed"],["Záhradný stôl teak",1800,900],["Záhradná stolička",550,550],["Ratanový úložný box 1000 l",1600,790,0,"x:storebox"],["Biohort StyleBox 210 (plech)",2100,800,0,"x:stylebox"]]],
  ["Kúpeľňa a predsieň",[["Umývadlo so skrinkou 60",600,460,0,"sink"],["Umývadlo so skrinkou 80",800,460,0,"sink"],["Umývadlo 55",550,420,0,"sink"],["Walk-in sprcha 120×90",1200,900,0,"shower"],["Walk-in sprcha 140×90",1400,900,0,"shower"],["Zrkadlo nástenné",800,30,0,"mirror"],["Zrkadlo stojacie",600,350,0,"mirror"],["Práčka",600,600],["Sušička",600,600],["Botník",800,350],["Šatníková skriňa",1500,600]]],
  ["Kúpeľňa – WC a skrinky",[["WC závesné",360,540,0,"x:wc"],["Zrkadlová skrinka s nikou",800,120,0,"x:zrk"],["Predstena (domurovaná)",850,125,0,"x:predstena"]]],
@@ -1086,6 +1086,22 @@ function parts3(it){
     poly(sideR(it,bs,15,Dc-10,15,Lc-15),sz,55,pad,18);
     if(!off)for(const a of[20,Lc-55])poly(sideR(it,bs,20,55,a,a+35),sz,top-sz,wood);
     poly(sideR(it,bs,15,65,15,Lc-15),Math.max(sz+120,top-210),190,pad,22);return out;}
+  if(/poste[lľ]/.test(n)&&(/bukl|boucl/.test(n)||it.bv==="boucle")){ // posteľ boucle podľa fotky (Lupa): kanálikové čelo, nafúknutý rám z pásov, sivá menčestrová prikrývka
+    const hs=s0<0?2:s0,Lb=lenOf(it,hs),Db=depOf(it,hs),bc=it.bc?parseInt(String(it.bc).slice(1),16):0xdacdb7,dv=it.dv?parseInt(String(it.dv).slice(1),16):0x716b65,ac=it.acc?parseInt(String(it.acc).slice(1),16):0x5c5651;
+    const rb=(d0,d1,a0,a1,zz,hh,col,e,tex)=>out.push({rbox:sideR(it,hs,d0,d1,a0,a1),z:zz,h:hh,col,e,tex});
+    const ft=40,rz=z+ft,rh=Math.min(400,Math.max(300,h*0.36)),th=Math.min(200,Db*0.09),st=Math.min(170,Lb*0.095),hbH=Math.max(1150,Math.min(1250,h));
+    for(const[d0,a0]of[[th+40,st*0.4],[th+40,Lb-st*0.4-50],[Db-90,st*0.4],[Db-90,Lb-st*0.4-50]])poly(sideR(it,hs,d0,d0+40,a0,a0+50),z,ft,0xd9dadc,0,{metal:true});
+    const nh=Math.max(4,Math.round(Lb/300)),wh=Lb/nh;for(let i=0;i<nh;i++)rb(0,th,i*wh+2,(i+1)*wh-2,rz-ft+2,hbH,bc,0.32,"boucle"); // čelo: zvislé kanáliky
+    const nf=nh,wf=Lb/nf;for(let i=0;i<nf;i++)rb(Db-th*1.15,Db,i*wf+2,(i+1)*wf-2,rz,rh,bc,0.34,"boucle"); // pás v nohách
+    const sl=Db-th-th*1.15,ns=Math.max(4,Math.round(sl/320)),ws=sl/ns;for(let i=0;i<ns;i++)for(const[a0,a1]of[[0,st],[Lb-st,Lb]])rb(th+i*ws+2,th+(i+1)*ws-2,a0,a1,rz,rh,bc,0.34,"boucle"); // bočné pásy
+    const mz=rz+rh-120,mh=200;rb(th,Db-th*1.15,st-10,Lb-st+10,mz,mh,dv,0.3,"cord"); // matrac (zakrytý prikrývkou)
+    const zt=mz+mh;if(it.deco!==false){
+      rb(th+20,th+190,Lb*0.1,Lb*0.47,zt-20,400,0xaeaba6,0.45);rb(th+20,th+190,Lb*0.53,Lb*0.9,zt-20,400,0xaeaba6,0.45); // vankúše opreté o čelo
+      rb(th+200,th+320,Lb*0.22,Lb*0.22+Math.min(440,Lb*0.25),zt-20,400,ac,0.4,"cord"); // ozdobný menčestrový vankúš
+    }
+    rb(th+330,Db-th*1.15+30,st-40,Lb-st+40,zt-75,175,dv,0.4,"cord"); // prikrývka (prevísa cez boky)
+    rb(th+320,th+600,st-36,Lb-st+36,zt+75,60,0x76716b,0.55,"boucle"); // prehnutý okraj (baránok)
+    return out;}
   if(/poste[lľ]/.test(n)){ // čalúnená posteľ Velo: béžová, vysoké čelo s pásmi, úložný rám
     const hs=s0<0?2:s0,Lb=lenOf(it,hs),Db=depOf(it,hs),hb=90,fr=330,mt=200,hh=Math.max(fr+mt+100,h);
     poly(sideR(it,hs,hb,Db,0,Lb),z,fr,C3.beige,25);poly(sideR(it,hs,hb+15,Db-25,25,Lb-25),z+fr,mt,C3.linen,45);
@@ -1839,6 +1855,14 @@ function fabricMap(){if(MCACHE._fabm)return MCACHE._fabm;const c=document.create
   x.fillStyle="#f6f6f6";x.fillRect(0,0,256,256);for(let i=0;i<64;i++){x.fillStyle=`rgba(0,0,0,${0.03+rnd()*0.05})`;x.fillRect(0,i*4+2,256,2);x.fillStyle=`rgba(0,0,0,${0.02+rnd()*0.04})`;x.fillRect(i*4+2,0,2,256);}
   for(let i=0;i<1400;i++){x.fillStyle=`rgba(0,0,0,${rnd()*0.07})`;x.fillRect(rnd()*256,rnd()*256,2+rnd()*5,1.5);}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/90,1/90);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return MCACHE._fabm=t;}
+function softTex(kind){const K="_soft"+kind;if(MCACHE[K])return MCACHE[K];const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');let sd=kind==="cord"?3:11;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  x.fillStyle="#9a9a9a";x.fillRect(0,0,256,256);
+  if(kind==="boucle"){for(let i=0;i<5200;i++){const px=rnd()*256,py=rnd()*256,r=1.4+rnd()*2.6;x.strokeStyle=`rgba(255,255,255,${0.25+rnd()*0.35})`;x.lineWidth=1+rnd();x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.stroke();if(rnd()<0.5){x.fillStyle=`rgba(0,0,0,${0.15+rnd()*0.2})`;x.beginPath();x.arc(px+r*0.3,py+r*0.3,r*0.5,0,Math.PI*2);x.fill();}}}
+  else{for(let i=0;i<16;i++){const g=x.createLinearGradient(0,i*16,0,i*16+16);g.addColorStop(0,"#707070");g.addColorStop(0.5,"#c4c4c4");g.addColorStop(1,"#707070");x.fillStyle=g;x.fillRect(0,i*16,256,16);}
+    for(let i=0;i<2500;i++){x.fillStyle=`rgba(0,0,0,${rnd()*0.08})`;x.fillRect(rnd()*256,rnd()*256,1.5,1.5);}}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;const mm=kind==="cord"?160:150;t.repeat.set(1/mm,1/mm);t.anisotropy=4;return MCACHE[K]=t;}
+function softMat(col,kind){const k="soft"+kind+col;if(MCACHE[k])return MCACHE[k];const t=softTex(kind),a=t.clone();a.needsUpdate=true;a.encoding=THREE.sRGBEncoding;
+  return MCACHE[k]=new THREE.MeshStandardMaterial({color:col,roughness:1,map:a,bumpMap:t,bumpScale:kind==="cord"?4:3.2});}
 function mat0(col,glass,emis){if(!glass&&!emis&&FABRIC_COLS.has(col)){const k="fab"+col;return MCACHE[k]||(MCACHE[k]=new THREE.MeshStandardMaterial({color:col,roughness:0.97,map:fabricMap(),bumpMap:fabricTex(),bumpScale:1.3}));}if(emis)return new THREE.MeshBasicMaterial({color:col});if(glass){const g=new THREE.MeshStandardMaterial({color:0xeef3f4,transparent:true,opacity:0.12,roughness:0.03,metalness:0,depthWrite:false,side:THREE.DoubleSide});g.userData.glass=true;return g;}return setFin(new THREE.MeshStandardMaterial({color:col}),finFor(col));}
 function prism(P,z,h,bev,holes){const s=new THREE.Shape(P.map(([x,y])=>new THREE.Vector2(x,y)));if(holes)for(const H of holes)s.holes.push(new THREE.Path(H.map(([x,y])=>new THREE.Vector2(x,y))));let b=bev?Math.min(bev,h/2.2,...P.map((p,i)=>Math.hypot(p[0]-P[(i+1)%P.length][0],p[1]-P[(i+1)%P.length][1])/2.2)):0;
   const g=b>1?new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3}):new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,z+h-b,0);return g;}
@@ -1952,6 +1976,14 @@ function build3d(){
       if(it.kind==="lamp")p.part="lamp";
       if(p.spa){spaMeshes(g,it.id,...p.spa);continue;}
       if(p.eggchair){eggChair(g,it.id,...p.eggchair);continue;}
+      if(p.rbox){const P=p.rbox,ux=P[1][0]-P[0][0],uy=P[1][1]-P[0][1],lx=Math.hypot(ux,uy),lz=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),c=mid(P),E=p.e||0.35;
+        const gg=new T.SphereGeometry(1,40,24),pa=gg.attributes.position,hx=lx/2,hy=p.h/2,hz=lz/2,pw=(v,a)=>Math.sign(v)*Math.pow(Math.abs(v),E)*a;
+        for(let i=0;i<pa.count;i++)pa.setXYZ(i,pw(pa.getX(i),hx),pw(pa.getY(i),hy),pw(pa.getZ(i),hz));gg.computeVertexNormals();
+        {const nn=gg.attributes.normal,uv=gg.attributes.uv;for(let i=0;i<pa.count;i++){const ax=Math.abs(nn.getX(i)),ay=Math.abs(nn.getY(i)),az=Math.abs(nn.getZ(i)),x=pa.getX(i),y=pa.getY(i),zz=pa.getZ(i);
+          if(ay>=ax&&ay>=az)uv.setXY(i,x,zz);else if(ax>=az)uv.setXY(i,zz,y);else uv.setXY(i,x,y);}}
+        gg.rotateY(Math.atan2(-uy,ux));gg.translate(c[0],p.z+hy,c[1]);
+        let mm=new T.Mesh(gg,p.tex?softMat(p.col,p.tex):mat(p.col));if(it.id===sel){mm.material=mm.material.clone();mm.material.emissive=new T.Color(0x1d5fd6);mm.material.emissiveIntensity=0.35;}
+        mm.castShadow=mm.receiveShadow=true;mm.userData.id=it.id;g.add(mm);continue;}
       if(p.surf){const R=p.surf,nr=R.length,nc=R[0].length,pos=[],idx=[];for(const r of R)for(const v of r)pos.push(v[0],v[1],v[2]);
         for(let i=0;i<nr-1;i++)for(let j=0;j<nc-1;j++){const a=i*nc+j,b=a+1,c=a+nc,d=c+1;idx.push(a,b,c,b,d,c);}
         const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();
