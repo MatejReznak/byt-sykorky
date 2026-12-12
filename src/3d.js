@@ -398,19 +398,19 @@ function parts3(it){
     poly(sideR(it,bs,15,Dc-10,15,Lc-15),sz,55,pad,18);
     if(!off)for(const a of[20,Lc-55])poly(sideR(it,bs,20,55,a,a+35),sz,top-sz,wood);
     poly(sideR(it,bs,15,65,15,Lc-15),Math.max(sz+120,top-210),190,pad,22);return out;}
-  if(/poste[lľ]/.test(n)&&(/bukl|boucl/.test(n)||it.bv==="boucle")){ // posteľ boucle podľa fotky (Lupa): kanálikové čelo, nafúknutý rám z pásov, sivá menčestrová prikrývka
+  if(/poste[lľ]/.test(n)&&(/bukl|boucl|velo/.test(n)||it.bv==="boucle")){ // posteľ Velo (Wilsondo, látka Anthology krémová) podľa fotky: kanálikové čelo, nafúknutý rám z pásov, sivá menčestrová prikrývka
     const hs=s0<0?2:s0,Lb=lenOf(it,hs),Db=depOf(it,hs),bc=it.bc?parseInt(String(it.bc).slice(1),16):0xdacdb7,dv=it.dv?parseInt(String(it.dv).slice(1),16):0x716b65,ac=it.acc?parseInt(String(it.acc).slice(1),16):0x5c5651;
     const rb=(d0,d1,a0,a1,zz,hh,col,e,tex)=>out.push({rbox:sideR(it,hs,d0,d1,a0,a1),z:zz,h:hh,col,e,tex});
-    const ft=40,rz=z+ft,rh=Math.min(400,Math.max(300,h*0.36)),th=Math.min(200,Db*0.09),st=Math.min(170,Lb*0.095),hbH=Math.max(1150,Math.min(1250,h));
+    const ft=50,rz=z+ft,rh=420,th=Math.min(200,Db*0.09),st=Math.min(170,Lb*0.095),hbH=Math.max(900,Math.min(1300,h))-2; // Velo: čelo 100 cm od zeme
     for(const[d0,a0]of[[th+40,st*0.4],[th+40,Lb-st*0.4-50],[Db-90,st*0.4],[Db-90,Lb-st*0.4-50]])poly(sideR(it,hs,d0,d0+40,a0,a0+50),z,ft,0xd9dadc,0,{metal:true});
     const nh=Math.max(4,Math.round(Lb/300)),wh=Lb/nh;for(let i=0;i<nh;i++)rb(0,th,i*wh+2,(i+1)*wh-2,rz-ft+2,hbH,bc,0.32,"boucle"); // čelo: zvislé kanáliky
     const nf=nh,wf=Lb/nf;for(let i=0;i<nf;i++)rb(Db-th*1.15,Db,i*wf+2,(i+1)*wf-2,rz,rh,bc,0.34,"boucle"); // pás v nohách
     const sl=Db-th-th*1.15,ns=Math.max(4,Math.round(sl/320)),ws=sl/ns;for(let i=0;i<ns;i++)for(const[a0,a1]of[[0,st],[Lb-st,Lb]])rb(th+i*ws+2,th+(i+1)*ws-2,a0,a1,rz,rh,bc,0.34,"boucle"); // bočné pásy
     {const F=hx3((((bc>>16&255)*0.8)<<16)|(((bc>>8&255)*0.8)<<8)|((bc&255)*0.8|0),0);poly(sideR(it,hs,th*0.5,Db-45,45,Lb-45),rz,rh-50,F,10);poly(sideR(it,hs,30,th-30,40,Lb-40),z+2,hbH-300,F,10);} // výplň za pásmi: cez škáry nevidno podlahu
-    const mz=rz+rh-120,mh=200;rb(th,Db-th*1.15,st-10,Lb-st+10,mz,mh,dv,0.3,"cord"); // matrac (zakrytý prikrývkou)
+    const mz=z+380,mh=200; // rošt v 38 cm, matrac zapustený ~9 cmrb(th,Db-th*1.15,st-10,Lb-st+10,mz,mh,dv,0.3,"cord"); // matrac (zakrytý prikrývkou)
     const zt=mz+mh;if(it.deco!==false){
-      rb(th+20,th+190,Lb*0.1,Lb*0.47,zt-20,400,0xaeaba6,0.45);rb(th+20,th+190,Lb*0.53,Lb*0.9,zt-20,400,0xaeaba6,0.45); // vankúše opreté o čelo
-      rb(th+200,th+320,Lb*0.22,Lb*0.22+Math.min(440,Lb*0.25),zt-20,400,ac,0.4,"cord"); // ozdobný menčestrový vankúš
+      rb(th+20,th+190,Lb*0.1,Lb*0.47,zt-20,330,0xaeaba6,0.45);rb(th+20,th+190,Lb*0.53,Lb*0.9,zt-20,330,0xaeaba6,0.45); // vankúše opreté o čelo
+      rb(th+200,th+320,Lb*0.22,Lb*0.22+Math.min(400,Lb*0.23),zt-20,320,ac,0.4,"cord"); // ozdobný menčestrový vankúš
     }
     rb(th+330,Db-th*1.15+30,st-40,Lb-st+40,zt-75,175,dv,0.4,"cord"); // prikrývka (prevísa cez boky)
     rb(th+320,th+600,st-36,Lb-st+36,zt+75,60,0x76716b,0.55,"boucle"); // prehnutý okraj (baránok)
